@@ -161,7 +161,7 @@ export class MCPClient {
 
       // Add timeout for HTTP connection (30 seconds)
       const connectPromise = this.client.connect(transport);
-      let timeoutId: number | undefined;
+      let timeoutId: ReturnType<typeof setTimeout> | undefined;
       const timeoutPromise = new Promise<never>((_, reject) => {
         timeoutId = setTimeout(
           () => reject(new Error("Connection timeout after 30 seconds")),
